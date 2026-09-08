@@ -1,0 +1,87 @@
+{
+  "run_name": "concat_train",
+  "script": "training/train_concat_normalize.py",
+  "kind": "train",
+  "model": "concat",
+  "signals": [
+    "laplacian_var",
+    "dct_low_energy",
+    "dct_high_energy",
+    "noise_variance"
+  ],
+  "signals_normalized": true,
+  "backbone": "ViT-L/14",
+  "backbone_dim": 768,
+  "seed": 42,
+  "device": "cuda",
+  "results": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "avg_loss": 0.5807,
+        "val_acc": 0.9187,
+        "val_auc": 0.9709
+      },
+      {
+        "epoch": 2,
+        "avg_loss": 0.4245,
+        "val_acc": 0.9347,
+        "val_auc": 0.9737
+      },
+      {
+        "epoch": 3,
+        "avg_loss": 0.372,
+        "val_acc": 0.9333,
+        "val_auc": 0.9777
+      },
+      {
+        "epoch": 4,
+        "avg_loss": 0.3214,
+        "val_acc": 0.936,
+        "val_auc": 0.9751
+      },
+      {
+        "epoch": 5,
+        "avg_loss": 0.2759,
+        "val_acc": 0.9323,
+        "val_auc": 0.9767
+      },
+      {
+        "epoch": 6,
+        "avg_loss": 0.2381,
+        "val_acc": 0.9367,
+        "val_auc": 0.9759
+      },
+      {
+        "epoch": 7,
+        "avg_loss": 0.2028,
+        "val_acc": 0.9287,
+        "val_auc": 0.9748
+      },
+      {
+        "epoch": 8,
+        "avg_loss": 0.1735,
+        "val_acc": 0.9283,
+        "val_auc": 0.9721
+      },
+      {
+        "epoch": 9,
+        "avg_loss": 0.158,
+        "val_acc": 0.9307,
+        "val_auc": 0.9729
+      },
+      {
+        "epoch": 10,
+        "avg_loss": 0.14,
+        "val_acc": 0.9297,
+        "val_auc": 0.9732
+      }
+    ],
+    "final": {
+      "epoch": 10,
+      "avg_loss": 0.14,
+      "val_acc": 0.9297,
+      "val_auc": 0.9732
+    }
+  }
+}
