@@ -14,75 +14,75 @@
   "backbone": "ViT-L/14",
   "backbone_dim": 768,
   "seed": 42,
-  "device": "cuda",
+  "device": "cpu",
   "results": {
     "epochs": [
       {
         "epoch": 1,
-        "avg_loss": 0.5725,
-        "val_acc": 0.921,
-        "val_auc": 0.9713
+        "avg_loss": 0.3936,
+        "val_acc": 0.963,
+        "val_auc": 0.9936
       },
       {
         "epoch": 2,
-        "avg_loss": 0.413,
-        "val_acc": 0.9373,
-        "val_auc": 0.9758
+        "avg_loss": 0.2453,
+        "val_acc": 0.968,
+        "val_auc": 0.9953
       },
       {
         "epoch": 3,
-        "avg_loss": 0.3619,
-        "val_acc": 0.9367,
-        "val_auc": 0.9784
+        "avg_loss": 0.2092,
+        "val_acc": 0.9673,
+        "val_auc": 0.9959
       },
       {
         "epoch": 4,
-        "avg_loss": 0.3154,
-        "val_acc": 0.935,
-        "val_auc": 0.9756
+        "avg_loss": 0.176,
+        "val_acc": 0.9643,
+        "val_auc": 0.9947
       },
       {
         "epoch": 5,
-        "avg_loss": 0.2713,
-        "val_acc": 0.9343,
-        "val_auc": 0.9746
+        "avg_loss": 0.1545,
+        "val_acc": 0.9723,
+        "val_auc": 0.9957
       },
       {
         "epoch": 6,
-        "avg_loss": 0.2331,
-        "val_acc": 0.9307,
-        "val_auc": 0.9754
+        "avg_loss": 0.1337,
+        "val_acc": 0.9683,
+        "val_auc": 0.9958
       },
       {
         "epoch": 7,
-        "avg_loss": 0.2033,
-        "val_acc": 0.9187,
-        "val_auc": 0.9739
+        "avg_loss": 0.1301,
+        "val_acc": 0.9693,
+        "val_auc": 0.9952
       },
       {
         "epoch": 8,
-        "avg_loss": 0.1775,
-        "val_acc": 0.9317,
-        "val_auc": 0.9735
+        "avg_loss": 0.1157,
+        "val_acc": 0.9677,
+        "val_auc": 0.995
       },
       {
         "epoch": 9,
-        "avg_loss": 0.1627,
-        "val_acc": 0.931,
-        "val_auc": 0.9715
+        "avg_loss": 0.1074,
+        "val_acc": 0.9577,
+        "val_auc": 0.9945
       },
       {
         "epoch": 10,
-        "avg_loss": 0.1385,
-        "val_acc": 0.9297,
-        "val_auc": 0.9733
+        "avg_loss": 0.1043,
+        "val_acc": 0.9697,
+        "val_auc": 0.9954
       }
     ],
     "final": {
       "epoch": 10,
-      "avg_loss": 0.1385,
-      "val_acc": 0.9297,
-      "val_auc": 0.9733
+      "avg_loss": 0.1043,
+      "val_acc": 0.9697,
+      "val_auc": 0.9954
     }
   }
 }

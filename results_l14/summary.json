@@ -6,10 +6,10 @@
     "signals": "none",
     "signals_normalized": null,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "val_acc": 0.9327,
-    "val_auc": 0.9714,
-    "avg_loss": 0.1438
+    "device": "cpu",
+    "val_acc": 0.9683,
+    "val_auc": 0.9954,
+    "avg_loss": 0.0978
   },
   {
     "run": "concat_train",
@@ -18,10 +18,10 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "val_acc": 0.9297,
-    "val_auc": 0.9732,
-    "avg_loss": 0.14
+    "device": "cpu",
+    "val_acc": 0.9663,
+    "val_auc": 0.9953,
+    "avg_loss": 0.1009
   },
   {
     "run": "concat_drift_train",
@@ -30,22 +30,10 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance,clip_drift",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "val_acc": 0.9297,
-    "val_auc": 0.9733,
-    "avg_loss": 0.1385
-  },
-  {
-    "run": "concat_drift_liqe_train",
-    "kind": "train",
-    "model": "concat_drift_liqe",
-    "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance,clip_drift,liqe_score",
-    "signals_normalized": true,
-    "backbone": "ViT-L/14",
-    "device": "cuda",
-    "val_acc": 0.93,
-    "val_auc": 0.9735,
-    "avg_loss": 0.14
+    "device": "cpu",
+    "val_acc": 0.9697,
+    "val_auc": 0.9954,
+    "avg_loss": 0.1043
   },
   {
     "run": "film_train",
@@ -54,10 +42,10 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "val_acc": 0.9393,
-    "val_auc": 0.9757,
-    "avg_loss": 0.2618
+    "device": "cpu",
+    "val_acc": 0.966,
+    "val_auc": 0.9958,
+    "avg_loss": 0.1536
   },
   {
     "run": "base_eval",
@@ -66,13 +54,13 @@
     "signals": "none",
     "signals_normalized": null,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "overall_acc": 0.9191,
-    "overall_auc": 0.965,
-    "clean_acc": 0.932,
-    "clean_auc": 0.9699,
-    "mean15_acc": 0.9183,
-    "mean15_auc": 0.9646
+    "device": "cpu",
+    "overall_acc": 0.9587,
+    "overall_auc": 0.9926,
+    "clean_acc": 0.9693,
+    "clean_auc": 0.9953,
+    "mean15_acc": 0.958,
+    "mean15_auc": 0.9922
   },
   {
     "run": "concat_eval",
@@ -81,13 +69,13 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "overall_acc": 0.9188,
-    "overall_auc": 0.9644,
-    "clean_acc": 0.928,
-    "clean_auc": 0.9698,
-    "mean15_acc": 0.9182,
-    "mean15_auc": 0.964
+    "device": "cpu",
+    "overall_acc": 0.9593,
+    "overall_auc": 0.9925,
+    "clean_acc": 0.9723,
+    "clean_auc": 0.9954,
+    "mean15_acc": 0.9584,
+    "mean15_auc": 0.9921
   },
   {
     "run": "concat_drift_eval",
@@ -96,28 +84,13 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance,clip_drift",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "overall_acc": 0.9203,
-    "overall_auc": 0.9654,
-    "clean_acc": 0.929,
-    "clean_auc": 0.9699,
-    "mean15_acc": 0.9197,
-    "mean15_auc": 0.9651
-  },
-  {
-    "run": "concat_drift_liqe_eval",
-    "kind": "eval",
-    "model": "concat_drift_liqe",
-    "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance,clip_drift,liqe_score",
-    "signals_normalized": true,
-    "backbone": "ViT-L/14",
-    "device": "cuda",
-    "overall_acc": 0.9187,
-    "overall_auc": 0.9647,
-    "clean_acc": 0.9313,
-    "clean_auc": 0.9697,
-    "mean15_acc": 0.9179,
-    "mean15_auc": 0.9644
+    "device": "cpu",
+    "overall_acc": 0.9611,
+    "overall_auc": 0.993,
+    "clean_acc": 0.9727,
+    "clean_auc": 0.9953,
+    "mean15_acc": 0.9603,
+    "mean15_auc": 0.9927
   },
   {
     "run": "film_eval",
@@ -126,12 +99,12 @@
     "signals": "laplacian_var,dct_low_energy,dct_high_energy,noise_variance",
     "signals_normalized": true,
     "backbone": "ViT-L/14",
-    "device": "cuda",
-    "overall_acc": 0.9166,
-    "overall_auc": 0.9676,
-    "clean_acc": 0.9327,
-    "clean_auc": 0.9744,
-    "mean15_acc": 0.9155,
-    "mean15_auc": 0.9674
+    "device": "cpu",
+    "overall_acc": 0.9543,
+    "overall_auc": 0.9914,
+    "clean_acc": 0.971,
+    "clean_auc": 0.9953,
+    "mean15_acc": 0.9531,
+    "mean15_auc": 0.9912
   }
 ]
