@@ -1,4 +1,4 @@
-# FusionCLIP v2 — AI-generated image detection
+# CLIP-Grain AIGC Detector (v2) — AI-generated image detection
 
 v2 continues the project after the TikTok TechJam 2026 hackathon (Track 5: robust
 detection of AI-generated images under real-world transformations). v1, the hackathon

@@ -1,4 +1,7 @@
-# Track 5 — Robust AIGC Image Detection (v2, continued after the hackathon)
+# CLIP-Grain AIGC Detector (v2), formerly DriftCLIP / FusionCLIP (v1)
+
+TikTok TechJam 2026, Track 5: robust detection of AI-generated images under real-world
+transformations, continued after the hackathon.
 
 We kept working on this project after TikTok TechJam 2026 ended. **v2** (in [`v2/`](v2/))
 rebuilds the data pipeline, trains on a new 40k image set (20k real / 20k fake), and tested
