@@ -1,0 +1,28 @@
+# Judge-provided validation set. Images live at <data root>/external_test/judge_coco_dalle3/
+# (D:/TechJam-v2-data/...), not in git. Both sources are listed under `held_out` in
+# configs/sources.yaml, and build_manifest.py drops any training image with an identical
+# sha1. Used as the ONLY outside test for v2; never tuned on (no threshold picked from it).
+
+name: judge_coco_dalle3
+purpose: >
+  Outside test set from the competition judges: COCO photos vs DALL-E 3 generations,
+  sources not used anywhere in v2 training.
+status: frozen
+assembled_utc: 2026-12-07
+selection: >
+  Copied unchanged from the judges' folder Validation_New_2 (3,616 files). Files named
+  img*.jpg -> real (COCO val2017); 32-hex-named files -> fake (WildFake DALL-E 3).
+  sha1 of every copied file verified identical to the original.
+
+real:
+  coco_val2017:
+    url: https://cocodataset.org
+    license: CC-BY-4.0 (COCO annotations; images under their Flickr licences)
+    n: 1808
+    notes: 200x200 JPEG, quality ~65-99.
+fake:
+  wildfake_dalle3:
+    url: WildFake (DALL-E 3 subset)
+    license: research use
+    n: 1808
+    notes: >=1024px JPEG, quality 75.

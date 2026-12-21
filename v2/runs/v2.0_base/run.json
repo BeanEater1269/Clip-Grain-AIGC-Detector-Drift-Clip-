@@ -1,0 +1,102 @@
+{
+  "run_name": "v2.0_base",
+  "manifest_version": "v2.0",
+  "manifest_sha256": "f3d00f2aa4dacc60f0c1ba694a829433551544d6ef35592c2c4e072fbf6e9645",
+  "backbone": "l14",
+  "clip_dim": 768,
+  "encoder_jpeg_quality": 95,
+  "signal_groups": [],
+  "signal_columns": [],
+  "signal_mean": [],
+  "signal_std": [],
+  "threshold": 0.4025430679321289,
+  "threshold_rule": "balanced",
+  "max_real_fpr": null,
+  "selected_epoch": 5,
+  "n_train_images": 31999,
+  "n_val_images": 4000,
+  "hparams": {
+    "epochs": 10,
+    "batch_size": 64,
+    "lr": 0.001,
+    "hidden_dim": 128,
+    "consistency_max_weight": 1.0,
+    "select": "best",
+    "seed": 42
+  },
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4768193823993206,
+      "val_clean_acc@0.5": 0.94025,
+      "val_clean_auc": 0.9871542499999999,
+      "val_all16_auc": 0.9803436694335939
+    },
+    {
+      "epoch": 2,
+      "loss": 0.32591715843975544,
+      "val_clean_acc@0.5": 0.94075,
+      "val_clean_auc": 0.9880515000000001,
+      "val_all16_auc": 0.9828167192382812
+    },
+    {
+      "epoch": 3,
+      "loss": 0.2799179859906435,
+      "val_clean_acc@0.5": 0.94875,
+      "val_clean_auc": 0.99065625,
+      "val_all16_auc": 0.9856705869140624
+    },
+    {
+      "epoch": 4,
+      "loss": 0.23957772494852542,
+      "val_clean_acc@0.5": 0.94875,
+      "val_clean_auc": 0.989735,
+      "val_all16_auc": 0.9850526142578124
+    },
+    {
+      "epoch": 5,
+      "loss": 0.20098534657806158,
+      "val_clean_acc@0.5": 0.953,
+      "val_clean_auc": 0.9907573749999999,
+      "val_all16_auc": 0.9866434892578126
+    },
+    {
+      "epoch": 6,
+      "loss": 0.17568194250389935,
+      "val_clean_acc@0.5": 0.94925,
+      "val_clean_auc": 0.9897705,
+      "val_all16_auc": 0.9853899780273437
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1577847172021866,
+      "val_clean_acc@0.5": 0.9475,
+      "val_clean_auc": 0.9882830000000001,
+      "val_all16_auc": 0.9839638095703125
+    },
+    {
+      "epoch": 8,
+      "loss": 0.14109932164102792,
+      "val_clean_acc@0.5": 0.94825,
+      "val_clean_auc": 0.98930075,
+      "val_all16_auc": 0.9844412319335938
+    },
+    {
+      "epoch": 9,
+      "loss": 0.13263289059884847,
+      "val_clean_acc@0.5": 0.9555,
+      "val_clean_auc": 0.99019625,
+      "val_all16_auc": 0.9857640273437499
+    },
+    {
+      "epoch": 10,
+      "loss": 0.12234156190603972,
+      "val_clean_acc@0.5": 0.94775,
+      "val_clean_auc": 0.9890567500000002,
+      "val_all16_auc": 0.9851812172851563
+    }
+  ],
+  "created_utc": "2026-12-08T09:36:09Z",
+  "git_commit": "89e0322"
+}

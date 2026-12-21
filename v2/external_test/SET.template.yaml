@@ -1,0 +1,22 @@
+# Copy to external_test/<set_name>/SET.yaml and fill in. STATUS: PENDING until sources
+# are agreed. Every source named here must also be listed under `held_out` in
+# configs/sources.yaml, so it can never be used for training.
+
+name: outside_1k                 # = folder name
+purpose: >
+  Outside test set: sources and generators never used in training.
+status: pending                  # pending | frozen (frozen = never change it again)
+assembled_utc: null
+selection: >
+  How images were picked (e.g. "random 100 per generator, seed 0, from the test split").
+
+real:                            # one entry per external_test/<set>/real/<group>/
+  # coco:
+  #   url: https://cocodataset.org
+  #   license: CC-BY-4.0
+  #   n: 250
+fake:                            # one entry per external_test/<set>/fake/<generator>/
+  # midjourney_v6:
+  #   url: https://...
+  #   license: ...
+  #   n: 100

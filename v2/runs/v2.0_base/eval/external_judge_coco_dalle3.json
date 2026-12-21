@@ -1,0 +1,323 @@
+{
+  "run": "v2.0_base",
+  "set": "judge_coco_dalle3",
+  "evaluated_utc": "2026-12-08T09:39:40Z",
+  "threshold": 0.4025430679321289,
+  "n_real": 1808,
+  "n_fake": 1808,
+  "clean": {
+    "n": 3616,
+    "n_real": 1808,
+    "n_fake": 1808,
+    "auc": 0.9761082137403087,
+    "auc_ci": [
+      0.9714719318393178,
+      0.9806863867692263
+    ],
+    "at_run_threshold": {
+      "threshold": 0.4025430679321289,
+      "accuracy": 0.8893805309734514,
+      "real_fpr": 0.18030973451327434,
+      "real_fpr_ci": [
+        0.1632722628263873,
+        0.19870286789144148
+      ],
+      "fake_fnr": 0.04092920353982301,
+      "fake_fnr_ci": [
+        0.032727775806280515,
+        0.05107734269856008
+      ],
+      "balanced_accuracy": 0.8893805309734513,
+      "at_prevalence": {
+        "1:1": {
+          "precision_fake": 0.841747572815534,
+          "accuracy": 0.8893805309734513
+        },
+        "9:1 real:fake": {
+          "precision_fake": 0.37146529562982,
+          "accuracy": 0.8336283185840708
+        },
+        "99:1 real:fake": {
+          "precision_fake": 0.05098800282286521,
+          "accuracy": 0.8210840707964602
+        }
+      }
+    },
+    "at_reference_thresholds": {
+      "0.3": {
+        "threshold": 0.3,
+        "accuracy": 0.8774889380530974,
+        "real_fpr": 0.20907079646017698,
+        "real_fpr_ci": [
+          0.1909529355564063,
+          0.2284223564117216
+        ],
+        "fake_fnr": 0.03595132743362832,
+        "fake_fnr_ci": [
+          0.028306548129015535,
+          0.04556392708250406
+        ],
+        "balanced_accuracy": 0.8774889380530974,
+        "at_prevalence": {
+          "1:1": {
+            "precision_fake": 0.8217821782178217,
+            "accuracy": 0.8774889380530974
+          },
+          "9:1 real:fake": {
+            "precision_fake": 0.3387755102040817,
+            "accuracy": 0.8082411504424779
+          },
+          "99:1 real:fake": {
+            "precision_fake": 0.044504021447721184,
+            "accuracy": 0.7926603982300885
+          }
+        }
+      },
+      "0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.9029314159292036,
+        "real_fpr": 0.14767699115044247,
+        "real_fpr_ci": [
+          0.13207061211545165,
+          0.16477741256838382
+        ],
+        "fake_fnr": 0.046460176991150445,
+        "fake_fnr_ci": [
+          0.03768238532380857,
+          0.057161225729166494
+        ],
+        "balanced_accuracy": 0.9029314159292036,
+        "at_prevalence": {
+          "1:1": {
+            "precision_fake": 0.8658965344048217,
+            "accuracy": 0.9029314159292035
+          },
+          "9:1 real:fake": {
+            "precision_fake": 0.4177368548582506,
+            "accuracy": 0.8624446902654868
+          },
+          "99:1 real:fake": {
+            "precision_fake": 0.061228113790531655,
+            "accuracy": 0.8533351769911505
+          }
+        }
+      },
+      "0.7": {
+        "threshold": 0.7,
+        "accuracy": 0.9162057522123894,
+        "real_fpr": 0.11061946902654868,
+        "real_fpr_ci": [
+          0.0969785469328278,
+          0.12591157767850691
+        ],
+        "fake_fnr": 0.056969026548672565,
+        "fake_fnr_ci": [
+          0.04719431661110662,
+          0.06862243028332389
+        ],
+        "balanced_accuracy": 0.9162057522123894,
+        "at_prevalence": {
+          "1:1": {
+            "precision_fake": 0.89501312335958,
+            "accuracy": 0.9162057522123894
+          },
+          "9:1 real:fake": {
+            "precision_fake": 0.48644793152639093,
+            "accuracy": 0.8947455752212389
+          },
+          "99:1 real:fake": {
+            "precision_fake": 0.07928388746803068,
+            "accuracy": 0.8899170353982301
+          }
+        }
+      },
+      "0.9": {
+        "threshold": 0.9,
+        "accuracy": 0.9286504424778761,
+        "real_fpr": 0.05752212389380531,
+        "real_fpr_ci": [
+          0.04769799051492364,
+          0.06922260563432031
+        ],
+        "fake_fnr": 0.08517699115044247,
+        "fake_fnr_ci": [
+          0.07317284681755859,
+          0.09894021207235762
+        ],
+        "balanced_accuracy": 0.9286504424778761,
+        "at_prevalence": {
+          "1:1": {
+            "precision_fake": 0.9408418657565415,
+            "accuracy": 0.9286504424778761
+          },
+          "9:1 real:fake": {
+            "precision_fake": 0.6386100386100386,
+            "accuracy": 0.939712389380531
+          },
+          "99:1 real:fake": {
+            "precision_fake": 0.1384100418410042,
+            "accuracy": 0.9422013274336283
+          }
+        }
+      }
+    }
+  },
+  "by_group": {
+    "fake/wildfake_dalle3": {
+      "n": 1808,
+      "n_real": 0,
+      "n_fake": 1808,
+      "auc": NaN,
+      "at_run_threshold": {
+        "threshold": 0.4025430679321289,
+        "accuracy": 0.959070796460177,
+        "real_fpr": NaN,
+        "real_fpr_ci": [
+          NaN,
+          NaN
+        ],
+        "fake_fnr": 0.04092920353982301,
+        "fake_fnr_ci": [
+          0.032727775806280515,
+          0.05107734269856008
+        ]
+      },
+      "at_reference_thresholds": {
+        "0.3": {
+          "threshold": 0.3,
+          "accuracy": 0.9640486725663717,
+          "real_fpr": NaN,
+          "real_fpr_ci": [
+            NaN,
+            NaN
+          ],
+          "fake_fnr": 0.03595132743362832,
+          "fake_fnr_ci": [
+            0.028306548129015535,
+            0.04556392708250406
+          ]
+        },
+        "0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9535398230088495,
+          "real_fpr": NaN,
+          "real_fpr_ci": [
+            NaN,
+            NaN
+          ],
+          "fake_fnr": 0.046460176991150445,
+          "fake_fnr_ci": [
+            0.03768238532380857,
+            0.057161225729166494
+          ]
+        },
+        "0.7": {
+          "threshold": 0.7,
+          "accuracy": 0.9430309734513275,
+          "real_fpr": NaN,
+          "real_fpr_ci": [
+            NaN,
+            NaN
+          ],
+          "fake_fnr": 0.056969026548672565,
+          "fake_fnr_ci": [
+            0.04719431661110662,
+            0.06862243028332389
+          ]
+        },
+        "0.9": {
+          "threshold": 0.9,
+          "accuracy": 0.9148230088495575,
+          "real_fpr": NaN,
+          "real_fpr_ci": [
+            NaN,
+            NaN
+          ],
+          "fake_fnr": 0.08517699115044247,
+          "fake_fnr_ci": [
+            0.07317284681755859,
+            0.09894021207235762
+          ]
+        }
+      }
+    },
+    "real/coco_val2017": {
+      "n": 1808,
+      "n_real": 1808,
+      "n_fake": 0,
+      "auc": NaN,
+      "at_run_threshold": {
+        "threshold": 0.4025430679321289,
+        "accuracy": 0.8196902654867256,
+        "real_fpr": 0.18030973451327434,
+        "real_fpr_ci": [
+          0.1632722628263873,
+          0.19870286789144148
+        ],
+        "fake_fnr": NaN,
+        "fake_fnr_ci": [
+          NaN,
+          NaN
+        ]
+      },
+      "at_reference_thresholds": {
+        "0.3": {
+          "threshold": 0.3,
+          "accuracy": 0.790929203539823,
+          "real_fpr": 0.20907079646017698,
+          "real_fpr_ci": [
+            0.1909529355564063,
+            0.2284223564117216
+          ],
+          "fake_fnr": NaN,
+          "fake_fnr_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.8523230088495575,
+          "real_fpr": 0.14767699115044247,
+          "real_fpr_ci": [
+            0.13207061211545165,
+            0.16477741256838382
+          ],
+          "fake_fnr": NaN,
+          "fake_fnr_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "0.7": {
+          "threshold": 0.7,
+          "accuracy": 0.8893805309734514,
+          "real_fpr": 0.11061946902654868,
+          "real_fpr_ci": [
+            0.0969785469328278,
+            0.12591157767850691
+          ],
+          "fake_fnr": NaN,
+          "fake_fnr_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "0.9": {
+          "threshold": 0.9,
+          "accuracy": 0.9424778761061947,
+          "real_fpr": 0.05752212389380531,
+          "real_fpr_ci": [
+            0.04769799051492364,
+            0.06922260563432031
+          ],
+          "fake_fnr": NaN,
+          "fake_fnr_ci": [
+            NaN,
+            NaN
+          ]
+        }
+      }
+    }
+  }
+}

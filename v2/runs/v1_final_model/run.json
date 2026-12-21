@@ -1,0 +1,37 @@
+{
+  "run_name": "v1_final_model",
+  "imported_from": "v1 HEAD:checkpoints/final_model.pt",
+  "manifest_version": "v1",
+  "manifest_sha256": null,
+  "backbone": "l14",
+  "clip_dim": 768,
+  "signal_groups": [
+    "pixel",
+    "drift"
+  ],
+  "signal_columns": [
+    "laplacian_var",
+    "dct_low_energy",
+    "dct_high_energy",
+    "noise_variance",
+    "clip_drift"
+  ],
+  "signal_mean": [
+    785.6370555106203,
+    16531.824988469765,
+    92.80013234002612,
+    24.0929575110502,
+    0.95373171161348
+  ],
+  "signal_std": [
+    1462.048294050497,
+    8106.623026636101,
+    124.4602294944141,
+    65.59162000699725,
+    0.0647402665957626
+  ],
+  "threshold": 0.5,
+  "threshold_rule": "fixed",
+  "created_utc": "2026-12-05T17:13:23Z",
+  "note": "v1 model wrapped for comparison only; evaluate.py can't run on it (no v2 manifest)."
+}

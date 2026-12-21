@@ -1,3 +1,47 @@
+# Track 5 — Robust AIGC Image Detection (v2, continued after the hackathon)
+
+We kept working on this project after TikTok TechJam 2026 ended. **v2** (in [`v2/`](v2/))
+rebuilds the data pipeline, trains on a new 40k image set (20k real / 20k fake), and tested
+five new models against an outside set built like the judges' (1,808 COCO real photos vs
+1,808 DALL·E 3 fakes). Full documentation: [`v2/README.md`](v2/README.md); every model and
+its results: [`v2/EXPERIMENTS.md`](v2/EXPERIMENTS.md).
+
+**Final model: E (`v2/runs/v2.0_cnn`)**: frozen CLIP ViT-L/14 + a small CNN that reads the
+image's fine grain (high-pass pixels), trained together with DCPT (Degradation-Consistent
+Paired Training).
+
+| | v1 (hackathon) | v2 model A (CLIP only) | **v2 model E (final)** |
+|---|---|---|---|
+| Judge-style set, clean accuracy | 73.8% | 88.9% | **90.1%** |
+| Judge-style set, clean AUC | 0.90 | 0.976 | **0.980** |
+| Real photos called fake | 44.5% | 18.0% | **16.5%** |
+| Judge-style set, one random damage per image | — | **87.5%** | 86.8% |
+| Internal test: clean / mean of 15 damages | — | 95.4% / 94.3% | **95.5% / 94.2%** |
+
+- E is the most accurate model on clean outside images (a statistically significant gain over
+  CLIP alone), and on our internal test it is as robust as CLIP alone.
+- **Limitation:** on damaged outside images it ties CLIP alone and loses more accuracy from damage
+  (−3.3 vs −1.4 points), mostly by calling more of the judge set's small (200px) real photos fake.
+  This doesn't happen on our internal test, so we believe the main cause is a gap in our training
+  data (few small, enlarged, damaged real photos). That fix is untested and is listed as future
+  work in `v2/README.md`.
+
+```bash
+pip install -r v2/requirements.txt
+cd v2
+python scripts/infer.py path/to/image_dir --out predictions.json   # model E by default
+python scripts/infer.py path/to/single_image.jpg
+```
+Output format is the same as v1's `scripts/infer.py` (`pred`, `prediction`, `confidence`).
+
+---
+
+> ## ⚠️ v1 — hackathon submission (for v1 info only)
+> Everything below describes **v1**, the model we submitted during the hackathon. It is kept
+> unchanged for reference and is **outdated**: v1's training data had labelling errors, and
+> its model called 44.5% of real photos fake on the judges' set. For the current model, see
+> the v2 section above and [`v2/README.md`](v2/README.md).
+
 # Track 5 — Robust AIGC Image Detection
 
 Our solution for Track 5 — Robust AIGC Image Detection is a highly resilient AI image classifier designed to survive real-world platform transformations like JPEG compression, blurring, and color jittering. Instead of relying solely on a base vision model, we augment a frozen CLIP backbone with purpose-built "robustness signals" (including Feature Drift Magnitude, frequency-domain artifacts, and perceptual quality scores). By fusing these signals and applying Degradation-Consistent Paired Training (DCPT)—a consistency regularization technique that forces the model to yield identical predictions for clean and degraded views of the same image—our lightweight MLP classifier maintains high real-vs-fake separability across diverse generator families without sacrificing accuracy on degraded media.

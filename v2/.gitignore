@@ -1,0 +1,21 @@
+# Big and regenerable from manifest + scripts
+data/raw/*
+!data/raw/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+data/manifests/*_preview/
+
+# Outside test images (keep each set's SET.yaml + README in git)
+external_test/*/real/
+external_test/*/fake/
+
+# Per-image error dumps can be large; summaries (eval/*.json) stay tracked
+runs/*/eval/*_errors.csv
+runs/*/eval/*_predictions.csv
+
+__pycache__/
+*.pyc
+predictions.json
+
+# Per-machine location of data/raw + data/cache (see src/paths.py)
+configs/data_root.txt

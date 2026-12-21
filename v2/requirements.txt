@@ -1,0 +1,15 @@
+# v2 -- command line only (no web demo).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch
+transformers==5.16.1   # pinned: get_image_features() return type changed across versions
+pillow
+numpy
+scipy
+pandas
+scikit-learn
+pyyaml
+tqdm
+
+# Download scripts (only needed once sources are decided)
+# datasets
+# huggingface_hub

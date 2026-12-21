@@ -1,0 +1,201 @@
+# =============================================================================
+# v2 data sources -- the single source of truth for what goes into training.
+#
+# STATUS: AGREED (2026-12-07). 40,000 images: 20,000 real / 20,000 fake.
+#
+# How it's read (scripts/02_manifest/build_manifest.py):
+#   - Each source's images live under <data root>/raw/<source_name>/ exactly as
+#     downloaded (data root = configs/data_root.txt, e.g. D:/TechJam-v2-data).
+#     Every source folder also has a _download.json logging the exact command,
+#     dataset revision, seed and what was excluded, so the selection can be rebuilt.
+#   - `folders` maps EVERY image-containing folder under it to a label. An image in
+#     a folder that is neither mapped nor listed in `exclude` STOPS the build.
+#   - label: 0 = real, 1 = fake. generator_family: "real" for label 0, else the
+#     generator name (used for per-generator reporting and split stratification).
+#   - Sources named in `held_out` may NOT appear under `sources`: they are reserved
+#     for external_test/ sets, so the outside test stays outside.
+#
+# Checks already done on this data (outputs in <data root>/checks/):
+#   - Judge-set leakage: CLIP L/14 cosine of every SID-Set, Unsplash, Flickr30k and
+#     AIGIBench real vs the judge's 1,808 COCO reals; all pairs >= 0.90 reviewed by
+#     eye -> look-alikes only, no copies. (CIFAKE's 32px CIFAR-10 reals not checked.)
+#   - Cross-source duplicates: SID-Set vs AIGIBench reals (shared Open Images ids +
+#     near-dups) -> 16 removed from SID-Set (checks/sidset_exclude.txt).
+#   - Content screen (CLIP zero-shot, scripts/utils/content_screen.py) on the one
+#     uncurated source, Community Forensics: 348 flagged images replaced over 3 rounds.
+#   - Excluded on purpose: DALL-E 3 (the judge's fake generator), COCO (the judge's
+#     real source), SID-Set tampered images (label 2), AIGIBench CelebA-HQ/FFHQ reals.
+# =============================================================================
+
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  seed: 0
+
+# The judge set (external_test/judge_coco_dalle3): COCO val2017 reals vs WildFake
+# DALL-E 3 fakes. Neither may be a training source.
+held_out:
+  - coco_val2017
+  - wildfake_dalle3
+
+sources:
+
+  # ------------------------------- REAL + FAKE --------------------------------
+
+  sidset:
+    status: ready
+    url: https://huggingface.co/datasets/saberzl/SID_Set/tree/dc03ead57929879319ce30a82bfcfb8d317b10bd
+    license: CC-BY-4.0
+    download: >
+      hf_download_files.py (26 train shards, every 10th) then parquet_to_raw.py
+      --where label=0 --n 7000 --exclude-stems checks/sidset_exclude.txt (real) and
+      --where label=1 --n 5000 (fake_flux). Commands in raw/sidset/_download.json.
+    notes: >
+      Real (7k): everyday Open Images photos, median short side ~686px. Kept as the
+      backbone but cut from v1's 12k so it no longer defines "real" on its own.
+      Minus 16 photos that also appear in AIGIBench (same Open Images id / near-dup).
+      Fake (5k): label 1 = full synthetic (FLUX), 1024px PNG; same kind of content as
+      the reals, so the model must learn generator traces, not scene content.
+      Tampered images (label 2: real photo with one edited region) excluded -- a
+      different task and a confusing label.
+    folders:
+      real:      {label: 0, generator_family: real}
+      fake_flux: {label: 1, generator_family: flux}
+    exclude: []
+
+  aigibench:
+    status: ready
+    url: https://huggingface.co/datasets/HorizonTEL/AIGIBench/tree/e44ec40efe5117a5ccdaa6ff0e89ed934d03d310
+    license: CC-BY-NC-SA-4.0
+    download: >
+      hf_download_files.py (test/*.zip) then extract_local_zip.py; reals taken with
+      --name-regex '[0-9a-f]{16}\.jpg' (Open Images ids only). Commands in
+      raw/aigibench/_download.json.
+    notes: >
+      Fakes: 1,000 each of Midjourney, SD3, SDXL, Imagen3, StyleGAN-XL (1024px PNG).
+      Imagen3 and StyleGAN-XL were v1's weakest families (81% / 84%).
+      Reals (2k): Open Images scenes only. Checked before download: no COCO (no
+      12-digit COCO names; CLIP max 0.851 vs judge reals on samples). CelebA-HQ and
+      FFHQ face reals deliberately not taken (team decision).
+    folders:
+      midjourney_fake: {label: 1, generator_family: midjourney}
+      sd3_fake:        {label: 1, generator_family: sd3}
+      sdxl_fake:       {label: 1, generator_family: sdxl}
+      imagen3_fake:    {label: 1, generator_family: imagen3}
+      styleganxl_fake: {label: 1, generator_family: stylegan_xl}
+      sd3_real:        {label: 0, generator_family: real}
+      imagen3_real:    {label: 0, generator_family: real}
+      styleganxl_real: {label: 0, generator_family: real}
+    exclude: []
+
+  cifake:
+    status: ready
+    url: https://huggingface.co/datasets/yanbax/CIFAKE_autotrain_compatible/tree/f67ae8dedee6bb83e7523f6ce3b715a12147a200
+    license: MIT (CIFAKE; reals derive from CIFAR-10)
+    download: hf_download_files.py (train.zip) then extract_local_zip.py --take real/=real:1000 --take fake/=fake:1000
+    notes: >
+      32x32 on BOTH sides (fakes are Stable Diffusion 1.4), 1k each, so "tiny and
+      upscaled" never predicts the label. Cut from v1's 3k+3k (20% of the data) to 5%:
+      32px didn't cover the ~200px regime the judge set tests.
+    folders:
+      real: {label: 0, generator_family: real}
+      fake: {label: 1, generator_family: cifake_sd14}
+    exclude: []
+
+  # --------------------------------- REAL ONLY --------------------------------
+
+  unsplash:
+    status: ready
+    url: https://unsplash.com/data/lite/latest
+    license: Unsplash Lite dataset terms -- download + internal ML training allowed, NO redistribution (images stay in gitignored raw/)
+    download: scripts/01_download/unsplash_lite.py --n 6000
+    notes: >
+      Camera photos from thousands of photographers -- camera/style diversity (replaces
+      RAISE). Filtered on Unsplash's own metadata: EXIF camera make present, submitted
+      before 2022, description/AI caption has no 3d/render/illustration/CGI/digital
+      art/AI-generated/Midjourney/Stable Diffusion. Fetched server-side at 1080px long
+      side (JPEG q90) so reals aren't systematically far more downscaled than fakes.
+      Metadata zip sha256 in raw/unsplash/_download.json.
+    folders:
+      real: {label: 0, generator_family: real}
+    exclude: []
+
+  flickr30k:
+    status: ready
+    url: https://huggingface.co/datasets/lmms-lab-encoder/flickr30k/tree/765d117f3eec816f2bfdc2d73ebb50a6f77b86a4
+    license: Flickr30k terms -- non-commercial research use (images remain under their Flickr owners' terms)
+    download: hf_download_files.py (2 test parquet shards) then parquet_to_raw.py --n 4000 --name-col filename
+    notes: >
+      Ordinary amateur photos of people and daily life, collected in 2014 -- before
+      image generators, so real by date. Small (median short side ~374px): the
+      small-real-photo regime v1 was missing (judge reals are 200px).
+    folders:
+      real: {label: 0, generator_family: real}
+    exclude: []
+
+  # --------------------------------- FAKE ONLY --------------------------------
+
+  commfor:
+    status: ready
+    url: https://huggingface.co/datasets/OwensLab/CommunityForensics-Small/tree/6c539a534c07917307c381f5af4053c6091b5278
+    license: CC-BY-NC-SA-4.0
+    download: >
+      scripts/01_download/commfor_small.py meta | select | fetch | replace --screen <csv>
+      (selection in checks/commfor_selection.csv, exclusions in checks/commfor_excluded.csv)
+    notes: >
+      Fakes only (its reals include COCO). Widest generator spread available:
+      systematic_latdiff = 2,000 images from 760 community SD-family models (<= 3 per
+      model, 512px); manual_* = 1,000 from 19 named models (GAN: BigGAN, ProGAN,
+      StyleGAN2/3...; pixel diffusion: DeepFloyd, GLIDE, guided diffusion; latent:
+      DiT, LFM, VQDiffusion; other: taming-transformers), 256-1024px.
+      Filters: dataset nsfw_flag rows dropped; generators with adult words in their
+      name dropped; 3 rounds of CLIP content screening, 348 images replaced from the
+      same generator (else same group).
+    folders:
+      systematic_latdiff: {label: 1, generator_family: commfor_community_sd}
+      manual_gan:         {label: 1, generator_family: commfor_gan}
+      manual_pixdiff:     {label: 1, generator_family: commfor_pixel_diffusion}
+      manual_latdiff:     {label: 1, generator_family: commfor_latent_diffusion}
+      manual_other:       {label: 1, generator_family: commfor_taming_transformers}
+    exclude: []
+
+  wildfake_gigagan:
+    status: ready
+    url: WildFake (teammate-provided zip GAN_based.zip; folder GAN_based/Advanced/GigaGAN)
+    license: WildFake research release -- research use, not redistributed (terms not independently verified)
+    download: extract_local_zip.py --zip GAN_based.zip --take GAN_based/Advanced/GigaGAN/=gigagan:2000
+    notes: GAN coverage, 512px PNG.
+    folders:
+      gigagan: {label: 1, generator_family: gigagan}
+    exclude: []
+
+  wildfake_dalle2:
+    status: ready
+    url: WildFake (teammate-provided zip DALLE.zip; folder DALLE/Typical/DALLE2)
+    license: WildFake research release -- research use, not redistributed (terms not independently verified)
+    download: extract_local_zip.py --zip DALLE.zip --take DALLE/Typical/DALLE2/=dalle2:2000
+    notes: >
+      Older diffusion model, 512px PNG. DALL-E 2 ONLY: DALL-E 3 is the judge set's fake
+      generator (held_out: wildfake_dalle3), so it must not be trained on.
+    folders:
+      dalle2: {label: 1, generator_family: dalle2}
+    exclude: []
+
+  wildfake_other:
+    status: ready
+    url: WildFake (teammate-provided zip Other_based.zip)
+    license: WildFake research release -- research use, not redistributed (terms not independently verified)
+    download: >
+      extract_local_zip.py --zip Other_based.zip --take Other_based/Advanced/MAE/=mae:500
+      --take Other_based/Advanced/MAGE/=mage:500 --take Other_based/Typical/VQGAN/=vqgan:500
+      --take Other_based/Typical/VQVAE/=vqvae:500
+    notes: >
+      Masked / token-based generators -- a different family from GANs and diffusion.
+      Small (200-256px), so the fake side also has small images.
+    folders:
+      mae:   {label: 1, generator_family: mae}
+      mage:  {label: 1, generator_family: mage}
+      vqgan: {label: 1, generator_family: vqgan}
+      vqvae: {label: 1, generator_family: vqvae}
+    exclude: []

@@ -1,0 +1,80 @@
+{
+  "version": "v2.0",
+  "created_utc": "2026-12-06T18:51:33.882186+00:00",
+  "manifest_sha256": "f3d00f2aa4dacc60f0c1ba694a829433551544d6ef35592c2c4e072fbf6e9645",
+  "plan_sha256": "e4c0ad92e75e566c839b02e2d7d39e2015b82f43a6d019f3486201b93bf3d65e",
+  "seed": 0,
+  "settings": {
+    "ranges": [
+      [
+        "128-159",
+        128,
+        159,
+        "small"
+      ],
+      [
+        "160-255",
+        160,
+        255,
+        "small"
+      ],
+      [
+        "256-383",
+        256,
+        383,
+        "small"
+      ],
+      [
+        "384-511",
+        384,
+        511,
+        "small"
+      ],
+      [
+        "512-767",
+        512,
+        767,
+        "large"
+      ],
+      [
+        "768-1023",
+        768,
+        1023,
+        "large"
+      ],
+      [
+        "1024+",
+        1024,
+        1000000,
+        "large"
+      ]
+    ],
+    "small_weights": [
+      0.1,
+      0.35,
+      0.35,
+      0.2
+    ],
+    "target_shrink": 0.4,
+    "max_ratio": 0.85,
+    "min_side": 128,
+    "jpeg_q": [
+      60,
+      98
+    ]
+  },
+  "counts": {
+    "test|0|keep": 2000,
+    "test|1|keep": 2000,
+    "train|0|keep": 10516,
+    "train|0|shrink_jpeg": 5483,
+    "train|1|keep": 7335,
+    "train|1|resize": 1986,
+    "train|1|shrink_jpeg": 6679,
+    "val|0|keep": 1311,
+    "val|0|shrink_jpeg": 689,
+    "val|1|keep": 921,
+    "val|1|resize": 245,
+    "val|1|shrink_jpeg": 834
+  }
+}
