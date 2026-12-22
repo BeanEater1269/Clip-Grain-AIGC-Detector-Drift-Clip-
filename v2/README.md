@@ -84,18 +84,13 @@ Full numbers: [EXPERIMENTS.md](EXPERIMENTS.md) and `runs/<run>/results.md`.
 
 ## Why v2 exists
 
-v1 had three problems, all in the data plumbing rather than in the model:
+v1 had two problems, both in the data and evaluation rather than in the model:
 
 1. **2,505 real photos were labeled fake.** The Imagen3 and StyleGAN-XL downloads each
    came with `0_real/` and `1_fake/` folders, and the hand-merged manifest labeled both
    folders fake. In v2, labels come only from an explicit folder → label map, and any
    folder that isn't mapped stops the build.
-2. **Stale files mixed with new ones.** Labels were stored inside the embeddings files
-   shared over Google Drive. A later training run combined old embeddings with new
-   signal files, warned, and trained on 10,558 of 24,000 images, validating on 169 of
-   3,000. In v2, labels come only from the manifest, and any mismatch between files is
-   a hard error.
-3. **The headline number didn't measure the real problem.** The in-house test split
+2. **The headline number didn't measure the real problem.** The in-house test split
    scored 97%, but on the judge's COCO/DALL·E 3 set the model called **44.5% of real
    photos fake** (AUC 0.90). In v2, an outside test set is part of the standard
    evaluation, reported per class.
