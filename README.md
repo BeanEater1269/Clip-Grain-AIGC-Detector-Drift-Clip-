@@ -37,6 +37,9 @@ python scripts/infer.py path/to/single_image.jpg
 ```
 Output format is the same as v1's `scripts/infer.py` (`pred`, `prediction`, `confidence`).
 
+**License:** [PolyForm Noncommercial 1.0.0](LICENSE), with an added ban on using this code to train AI models. Free for personal, research and educational use; no selling or commercial use without permission. Datasets are not included and keep their own
+terms (see [`v2/README.md`](v2/README.md#training-data-what-changed-from-v1)).
+
 ---
 
 > ## ⚠️ v1 — hackathon submission (for v1 info only)

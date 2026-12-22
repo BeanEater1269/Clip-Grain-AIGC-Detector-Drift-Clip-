@@ -25,18 +25,20 @@ python scripts/infer.py path/to/image.jpg
 ## Contents
 0. [Results and final model](#results-and-final-model)
 1. [Why v2 exists](#why-v2-exists)
-2. [Layout](#layout)
-3. [Setup](#setup)
-4. [The pipeline, step by step](#the-pipeline-step-by-step)
-5. [sources.yaml](#sourcesyaml)
-6. [Signals: what they are and how to add one](#signals-what-they-are-and-how-to-add-one)
-7. [Training (DCPT)](#training-dcpt)
-8. [How we measure accuracy](#how-we-measure-accuracy)
-9. [Outside test sets](#outside-test-sets)
-10. [Runs](#runs)
-11. [Preprocessing decisions](#preprocessing-decisions)
-12. [What changed from v1](#what-changed-from-v1)
-13. [Future work](#future-work)
+2. [Training data: what changed from v1](#training-data-what-changed-from-v1)
+3. [Layout](#layout)
+4. [Setup](#setup)
+5. [The pipeline, step by step](#the-pipeline-step-by-step)
+6. [sources.yaml](#sourcesyaml)
+7. [Signals: what they are and how to add one](#signals-what-they-are-and-how-to-add-one)
+8. [Training (DCPT)](#training-dcpt)
+9. [How we measure accuracy](#how-we-measure-accuracy)
+10. [Outside test sets](#outside-test-sets)
+11. [Runs](#runs)
+12. [Preprocessing decisions](#preprocessing-decisions)
+13. [What changed from v1](#what-changed-from-v1)
+14. [Future work](#future-work)
+15. [License](#license)
 
 ---
 
@@ -97,6 +99,45 @@ v1 had three problems, all in the data plumbing rather than in the model:
    scored 97%, but on the judge's COCO/DALL·E 3 set the model called **44.5% of real
    photos fake** (AUC 0.90). In v2, an outside test set is part of the standard
    evaluation, reported per class.
+
+## Training data: what changed from v1
+
+| | v1 (hackathon) | v2 (manifest `v2.0`) |
+|---|---|---|
+| Size | 30,000 (15k real / 15k fake): 24k train / 3k val / 3k test | 40,000 (19,999 real / 20,001 fake), all used: 32k train / 4k val / 4k test |
+| Sources | 4: SID-Set, CIFAKE, WildFake, AIGIBench (Imagen 3, StyleGAN-XL) | 7 datasets: adds Unsplash, Flickr30k, Community Forensics, plus more AIGIBench and WildFake generators |
+| Where the reals come from | about 80% SID-Set | 5 sources, largest share 35% (SID-Set) |
+| Fake generators | 6 | 18 (diffusion, GAN, VQ/masked-image models) |
+| Labels | guessed from folder names, hand-merged CSV; 2,505 reals labelled fake | explicit folder → label map; unmapped folder stops the build |
+| Image size vs label | not controlled | size-balanced so every size range is ~50/50 real/fake (below) |
+| Clean-up | not documented | duplicates, unreadable files and outside-test overlap removed; same image under both labels stops the build |
+| File format | cache saved as JPEG q100 | one JPEG q95 pass for training **and** inference, so PNG fakes and JPEG reals look the same to the model |
+
+**v2.0 sources** (images are not in the repo; `scripts/01_download/` fetches them, and each
+dataset keeps its own terms; Unsplash images may not be redistributed):
+
+| Source | Real | Fake | What the fakes are | Terms |
+|---|---:|---:|---|---|
+| SID-Set | 7,000 | 5,000 | FLUX | CC-BY-4.0 |
+| AIGIBench | 2,000 | 5,000 | Midjourney, Imagen 3, SDXL, SD3, StyleGAN-XL (1k each) | CC-BY-NC-SA-4.0 |
+| Unsplash Lite | 5,999 | — | — | Unsplash dataset terms, no redistribution |
+| Flickr30k | 4,000 | — | — | non-commercial research |
+| CIFAKE | 1,000 | 1,000 | SD 1.4 (32px) | MIT |
+| Community Forensics | — | 3,000 | community SD models, GANs, pixel/latent diffusion | CC-BY-NC-SA-4.0 |
+| WildFake | — | 6,000 | DALL·E 2, GigaGAN (2k each); VQ-VAE, MAGE, VQGAN, MAE (500 each) | research release |
+
+**Size balancing (new in v2).** Before balancing, 1024px+ images were 10,112 fakes vs 417
+reals, and 160–255px images were 1,000 fakes vs 29 reals, so "small = fake" was a free
+shortcut, and a fatal one on the judge set, whose reals are all 200px.
+[`plan_shrink.py`](scripts/02_manifest/plan_shrink.py) shrinks chosen train/val images (never
+enlarges) until each size range is about 50/50: 6,172 reals and 7,513 fakes were shrunk and
+re-saved as JPEG at a random quality 60–98 (same draw for both classes), and 2,231 large fakes
+were resized. The test split is left as it came.
+[`manifest_v2.0_shortcuts.csv`](data/manifests/manifest_v2.0_shortcuts.csv) lists format, JPEG
+quality, size and aspect ratio per folder, so any leftover shortcut is visible.
+
+**Known gap:** few real photos that are small, enlarged *and* damaged, which is where model E
+calls the most real photos fake (see [Future work](#future-work)).
 
 ## Layout
 
@@ -438,3 +479,9 @@ Not done; in rough order of expected value:
 - **Speed:** embedding extraction is CPU-bound (~24 img/s, ~7 h for 640k files); background
   loaders and GPU-side preprocessing should roughly halve it. The `--variants random1` judge
   evaluation builds all 15 damages per image and keeps one.
+
+## License
+
+The code is under [PolyForm Noncommercial 1.0.0](../LICENSE) with one added restriction: it may not be used to train AI models. Personal, research and educational use is fine; commercial use or selling needs permission. The datasets listed in
+[Training data](#training-data-what-changed-from-v1) are not included and keep their own licenses; CLIP
+ViT-L/14 weights are OpenAI's (MIT) and are downloaded at run time.
