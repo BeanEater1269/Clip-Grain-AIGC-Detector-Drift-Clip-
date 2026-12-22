@@ -182,6 +182,58 @@ E is the final v2 model and the default in `scripts/infer.py`.
   between them, or a learned gate inside E); (3) train longer: E's CNN-only score was still rising
   at epoch 10.
 
+## E on AIGCDetectBenchmark (500 real + 500 fake per subset)
+
+Academic benchmark ([Ekko-zn/AIGCDetectBenchmark](https://github.com/Ekko-zn/AIGCDetectBenchmark),
+17 subsets, each with its own real photos). We scored a **sample, not the full set: 500 real +
+500 fake images per subset, 17,000 in total** (about ±1 point on the mean), range-fetched from the
+official zip (`scripts/01_download/aigcdetectbench_sample.py`, sample list in
+`external_test/aigcdetectbench_s500/sample_500.csv`). Clean images only, model E, val-chosen
+threshold 0.47, nothing tuned on the benchmark. Per-subset table:
+`scripts/06_eval/bench_by_subset.py` → `runs/v2.0_cnn/eval/bench_aigcdetectbench_s500.json`.
+
+| Subset | Seen family* | Acc | Real acc | Fake acc | AUC | CNN-only: reals called fake (at 0.5) |
+|---|---|---:|---:|---:|---:|---:|
+| GauGAN |  | 93.1 | 86.8 | 99.4 | 0.995 | 73% |
+| VQDM |  | 83.9 | 77.8 | 90.0 | 0.924 | 39% |
+| BigGAN |  | 83.9 | 73.8 | 94.0 | 0.946 | 71% |
+| SDXL | yes | 83.3 | 89.2 | 77.4 | 0.931 | 35% |
+| CycleGAN |  | 82.4 | 72.8 | 92.0 | 0.930 | 58% |
+| SD 1.5 |  | 80.8 | 81.2 | 80.4 | 0.879 | 36% |
+| SD 1.4 | yes | 80.7 | 80.8 | 80.6 | 0.874 | 42% |
+| Wukong |  | 80.1 | 77.6 | 82.6 | 0.882 | 39% |
+| Glide |  | 76.9 | 78.4 | 75.4 | 0.863 | 37% |
+| ProGAN |  | 76.3 | 53.6 | 99.0 | 0.933 | 87% |
+| ADM |  | 75.6 | 80.4 | 70.8 | 0.838 | 35% |
+| DALL·E 2 | yes | 74.6 | 93.0 | 56.2 | 0.884 | 22% |
+| WhichFaceIsReal |  | 73.6 | 48.6 | 98.6 | 0.929 | 92% |
+| Midjourney | yes | 70.8 | 76.2 | 65.4 | 0.798 | 37% |
+| StarGAN |  | 66.3 | 33.4 | 99.2 | 0.936 | 97% |
+| StyleGAN | yes | 66.1 | 65.6 | 66.6 | 0.727 | 85% |
+| StyleGAN2 | yes | 61.4 | 69.2 | 53.6 | 0.685 | 81% |
+| **Mean, 17 subsets** | | 77.0 | 72.8 | 81.2 | 0.880 | 57% |
+| Mean, 11 unseen families | | 79.4 | 69.5 | 89.2 | 0.914 | 60% |
+| Mean, 6 seen families | | 72.8 | 79.0 | 66.6 | 0.817 | 50% |
+
+\* a generator family that also appears (different images, often a different version) in v2.0
+training: Midjourney, DALL·E 2, SDXL, SD 1.4 (CIFAKE), StyleGAN (we trained on StyleGAN-XL).
+
+**Published means on the full benchmark** (methods trained on ProGAN + LSUN, so its ProGAN subset is
+in-distribution for them; from the re-run in [arXiv 2504.01396](https://arxiv.org/pdf/2504.01396)):
+CNNSpot 70.8, LGrad 75.3, **UnivFD 78.4**, DIRE 68.7–71.5, **PatchCraft 89.3**. E's 77.0 is level
+with UnivFD (also CLIP-based) and well behind PatchCraft.
+
+- **Fakes are mostly caught; real photos are the weak spot** (fake acc 81.2%, real acc 72.8%). On
+  ProGAN, StarGAN and WhichFaceIsReal E catches ~99% of fakes and ranks well (AUC > 0.92), but
+  calls half or more of their reals fake at our threshold.
+- **Small real photos:** ProGAN (LSUN) and StarGAN (CelebA) reals are 256px, enlarged to 512. The
+  CNN-only score calls 87% and 97% of them fake: the same weakness as on the judge set's 200px COCO
+  reals, and further support for the data explanation in "Final choice".
+- **Real faces:** StarGAN and WhichFaceIsReal reals are faces (CelebA, FFHQ); v2.0 training
+  deliberately left out CelebA-HQ/FFHQ reals, so close-up real faces are rare.
+- **"Seen" families did worse than unseen ones** (72.8% vs 79.4%): the benchmark's StyleGAN 1/2,
+  older Midjourney and 256px DALL·E 2 differ from the versions we trained on.
+
 ## Considered and not tried
 
 - **Chroma noise** (noise in the JPEG colour channels vs brightness): skipped. With every image

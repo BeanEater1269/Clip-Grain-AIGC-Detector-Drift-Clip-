@@ -1,0 +1,31 @@
+# Sample of the AIGCDetectBenchmark test set. Images live at
+# <data root>/external_test/aigcdetectbench_s500/ (D:/TechJam-v2-data/...), not in git.
+# Never tuned on (no threshold picked from it).
+
+name: aigcdetectbench_s500
+purpose: >
+  Academic outside benchmark (Zhong et al., PatchCraft / AIGCDetectBenchmark): 17 subsets,
+  each with its own real photos and fakes, for comparison with published detectors.
+status: frozen
+assembled_utc: 2026-12-23
+selection: >
+  Members range-fetched (no full download) from the official test_set.zip
+  (modelscope.cn/datasets/aemilia/AIGCDetectionBenchmark, AIGCDetectionBenchMark/test_set.zip,
+  36.42 GB, 152,600 images). Per subset: 500 real (0_real) + 500 fake (1_fake), numpy seed 0,
+  split evenly across the subset's categories (ProGAN 20 classes, CycleGAN 6, StyleGAN 3,
+  StyleGAN2 4). CRC32 of every file checked against the zip. Bytes unchanged.
+  Layout: {real,fake}/<subset>/[<category>__]<original file name>.
+  Sample list: sample_500.csv next to this file; refetch with
+  scripts/01_download/aigcdetectbench_sample.py.
+
+source:
+  url: https://github.com/Ekko-zn/AIGCDetectBenchmark
+  license: research benchmark; reals come from LSUN, ImageNet, CelebA, COCO etc. under their
+    own terms. Not redistributed.
+subsets: [ADM, DALLE2, Glide, Midjourney, VQDM, biggan, cyclegan, gaugan, progan, sd_xl,
+  stable_diffusion_v_1_4, stable_diffusion_v_1_5, stargan, stylegan, stylegan2,
+  whichfaceisreal, wukong]
+n: 17000  # 8,500 real / 8,500 fake
+notes: >
+  Generator families also present (different images) in v2.0 training: Midjourney, SD 1.4
+  (CIFAKE), SDXL, DALL-E 2, StyleGAN family (StyleGAN-XL). Many GAN subsets are 256px or smaller.

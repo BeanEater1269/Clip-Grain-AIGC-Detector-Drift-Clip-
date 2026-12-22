@@ -80,6 +80,28 @@ fake; v2's new data and pipeline alone brought that to 88.9% / 18.0% (model A).
   which such images have little of.
 - If heavy damage is the main concern, A (`--run v2.0_base`) is the steadier choice.
 
+**Academic benchmark: AIGCDetectBenchmark (sample of 500 real + 500 fake per subset)**
+
+We also scored E on [AIGCDetectBenchmark](https://github.com/Ekko-zn/AIGCDetectBenchmark), the
+standard academic test set (17 subsets: ProGAN, StyleGAN, BigGAN, GauGAN, ADM, GLIDE, Midjourney,
+SD 1.4/1.5, SDXL, DALL·E 2, Wukong, …). **This is a sample, not the full benchmark: 500 real + 500
+fake images per subset, 17,000 in total**, so the mean is accurate to about ±1 point. Clean images,
+our own val-chosen threshold, nothing tuned on the benchmark.
+
+| Detector (average accuracy over subsets) | |
+|---|---:|
+| CNNSpot | 70.8% |
+| LGrad | 75.3% |
+| **E (ours), 500+500 per subset** | **77.0%** (AUC 0.880) |
+| UnivFD (CLIP-based) | 78.4% |
+| PatchCraft | 89.3% |
+
+Published numbers are on the full benchmark, for methods trained on ProGAN + LSUN (from the
+re-run in [arXiv 2504.01396](https://arxiv.org/pdf/2504.01396)). E is level with UnivFD and well
+behind PatchCraft. Its weak spot is again **real photos** (72.8% right vs 81.2% for fakes): small
+256px reals (ProGAN, StarGAN) and real faces (StarGAN, WhichFaceIsReal), which our training data
+lacks. Per-subset table: [EXPERIMENTS.md](EXPERIMENTS.md#e-on-aigcdetectbenchmark-500-real--500-fake-per-subset).
+
 Full numbers: [EXPERIMENTS.md](EXPERIMENTS.md) and `runs/<run>/results.md`.
 
 ## Why v2 exists
@@ -402,6 +424,10 @@ save these numbers, plus a CSV of every misclassified image or every prediction.
   - `judge_coco_dalle3` (in use): 1,808 COCO val2017 reals (200px) vs 1,808 WildFake DALL·E 3
     fakes, built like the judges' set (v1 reference: AUC 0.90, 44.5% of real photos called fake
     at 0.5). Scored clean and with `--variants random1` (one fixed random damage per image).
+  - `aigcdetectbench_s500` (in use): AIGCDetectBenchmark sample, 500 real + 500 fake from each of
+    its 17 subsets (17,000 images), range-fetched from the official zip without downloading it
+    (`scripts/01_download/aigcdetectbench_sample.py`; fixed list in `sample_500.csv`). Clean only.
+    `scripts/06_eval/bench_by_subset.py` gives the per-subset table (each subset vs its own reals).
   - `outside_1k` (not built): about 500 real (≥2–3 sources) / 500 fake (~5 generators × 100),
     from sources not used in training or in the judge set.
 
@@ -464,7 +490,8 @@ Carried over from v1 (originally `docs/pipeline-decisions.md`, condensed here).
 Not done; in rough order of expected value:
 
 - **Fix the data gap behind E's limitation:** add small, enlarged real photos with damage on top
-  (the case where E calls the most real photos fake), then retrain E.
+  (the case where E calls the most real photos fake), plus real face photos (AIGCDetectBenchmark's
+  StarGAN and WhichFaceIsReal reals are mostly called fake), then retrain E.
 - **Route by damage:** a small damage detector on the CLIP features that blends E (sharper on
   clean images) with A (steadier under damage), or a learned gate inside E that turns the CNN
   down when the grain looks unreliable.

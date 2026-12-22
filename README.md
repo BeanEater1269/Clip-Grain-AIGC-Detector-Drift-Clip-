@@ -21,6 +21,10 @@ Paired Training).
 | Judge-style set, one random damage per image | — | **87.5%** | 86.8% |
 | Internal test: clean / mean of 15 damages | — | 95.4% / 94.3% | **95.5% / 94.2%** |
 
+On the academic **AIGCDetectBenchmark** (scored on a sample of **500 real + 500 fake images per
+subset**, 17 subsets), E averages **77.0%** accuracy (AUC 0.880): level with UnivFD (78.4%), behind
+PatchCraft (89.3%). Details in [`v2/EXPERIMENTS.md`](v2/EXPERIMENTS.md).
+
 - E is the most accurate model on clean outside images (a statistically significant gain over
   CLIP alone), and on our internal test it is as robust as CLIP alone.
 - **Limitation:** on damaged outside images it ties CLIP alone and loses more accuracy from damage
